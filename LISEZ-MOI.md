@@ -48,6 +48,7 @@ suivez les indications de GitHub pour régler le DNS chez le vendeur du domaine.
 | `404.html` | Page affichée pour une adresse qui n'existe pas |
 | `logo-64.png`, `logo-256.png` | Logo de SauveClone (menu, accueil, téléchargement) |
 | `favicon.ico`, `logo-32.png`, `apple-touch-icon.png` | Icône de l'onglet et de l'écran d'accueil du téléphone |
+| `demo/` | Démonstration de l'accueil : vraies captures de SauveClone (`.webp`), `demo.js`, `demo.css` |
 | `fonts/` | Police Inter (licence libre SIL OFL, fichier `Inter-OFL.txt`) |
 | `.nojekyll` | Indique à GitHub de publier les fichiers tels quels |
 
