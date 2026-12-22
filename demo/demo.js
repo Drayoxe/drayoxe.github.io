@@ -9,22 +9,101 @@
   var pop = root.querySelector(".demo-pop");
   var popWrap = root.querySelector(".demo-popwrap");
   var narrow = window.matchMedia("(max-width: 640px)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var popT = pop.querySelector(".demo-pop-t");
   var popD = pop.querySelector(".demo-pop-d");
   var popGo = pop.querySelector(".demo-pop-go");
   var caption = root.querySelector(".demo-caption");
   var chips = root.querySelectorAll(".demo-chip");
-  var imgs = {};
+  var imgs = {}, scrollers = {};
   root.querySelectorAll(".demo-shot").forEach(function (im) { imgs[im.dataset.state] = im; });
-  var current = null, openSpot = null;
+  var current = null, openSpot = null, pending = null;
   var firstOf = {};
   data.order.forEach(function (s) { var p = data.states[s].page; if (!firstOf[p]) firstOf[p] = s; });
 
+  var preloaded = false;
+  function idle(f) { (window.requestIdleCallback || function (c) { setTimeout(c, 400); })(f); }
+  function preloadAll() {
+    // toute la démo se charge en arrière-plan, un écran après l'autre : chaque clic est instantané
+    var list = data.order.slice(), next = function () {
+      var k = list.shift();
+      if (k) load(k).then(function () { idle(next); });
+    };
+    next();
+  }
+
   function pct(v) { return (v * 100).toFixed(3) + "%"; }
+
+  function ready(im) {
+    // l'image est décodée avant d'apparaître : aucune saccade pendant le fondu
+    if (!im.getAttribute("src")) im.setAttribute("src", im.dataset.src);
+    if (!im._ready) im._ready = (im.decode ? im.decode() : Promise.resolve()).catch(function () {
+      return new Promise(function (ok) {
+        if (im.complete) ok(); else { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }
+      });
+    });
+    return im._ready;
+  }
+
+  function scrollerOf(state) {
+    var sc = data.states[state].scroll;
+    if (!sc) return null;
+    if (scrollers[state]) return scrollers[state];
+    // la page entière de l'application, qu'on fait défiler comme dans le logiciel
+    var box = document.createElement("div");
+    box.className = "demo-scroll";
+    box.style.left = pct(sc.r[0]); box.style.top = pct(sc.r[1]);
+    // un peu de marge à droite (où était la barre de défilement) : les points posés sur les coins restent visibles
+    box.style.width = "calc(" + pct(sc.r[2]) + " + 1.6%)"; box.style.height = pct(sc.r[3]);
+    box.setAttribute("tabindex", "-1");
+    var inner = document.createElement("div");
+    inner.className = "demo-scroll-in";
+    var im = document.createElement("img");
+    im.alt = ""; im.width = 1437; im.height = Math.round(1437 * sc.ratio);
+    im.dataset.src = "demo/" + state + "_scroll.webp";
+    im.decoding = "async";
+    inner.appendChild(im);
+    box.appendChild(inner);
+    var fade = document.createElement("div");
+    fade.className = "demo-scroll-fade";
+    fade.style.left = box.style.left; fade.style.width = box.style.width;
+    fade.style.top = pct(sc.r[1] + sc.r[3] - 0.09); fade.style.height = "9%";
+    var hint = document.createElement("span");
+    hint.className = "demo-scroll-hint";
+    hint.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>Faire défiler';
+    hint.style.left = pct(sc.r[0] + sc.r[2] / 2);
+    hint.style.top = pct(sc.r[1] + sc.r[3] - 0.07);
+    var o = { box: box, inner: inner, img: im, fade: fade, hint: hint, used: false };
+    var tick = false;
+    // l'explication se ferme quand on fait défiler soi-même (molette, doigt, clavier)
+    var userScroll = function () { if (openSpot && openSpot.parentNode === inner) closePop(); };
+    box.addEventListener("wheel", userScroll, { passive: true });
+    box.addEventListener("touchmove", userScroll, { passive: true });
+    box.addEventListener("keydown", userScroll);
+    box.addEventListener("scroll", function () {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var end = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+        fade.classList.toggle("off", end);
+        if (box.scrollTop > 8 && !o.used) { o.used = true; hint.classList.add("off"); }
+      });
+    }, { passive: true });
+    hint.addEventListener("click", function (e) {
+      e.stopPropagation();
+      box.scrollBy({ top: box.clientHeight * 0.8, behavior: reduce.matches ? "auto" : "smooth" });
+    });
+    scrollers[state] = o;
+    return o;
+  }
 
   function load(state) {
     var im = imgs[state];
-    if (im && !im.getAttribute("src")) im.setAttribute("src", im.dataset.src);
+    if (!im) return Promise.resolve();
+    var p = [ready(im)], o = scrollerOf(state);
+    if (o) p.push(ready(o.img));
+    return Promise.all(p);
   }
 
   function closePop() {
@@ -40,10 +119,21 @@
   function show(state, focusFirst) {
     if (!data.states[state] || state === current) return;
     closePop();
-    load(state);
-    var im = imgs[state];
+    var want = state;
+    pending = want;
     var go = function () {
+      if (pending !== want) return;          // un autre onglet a été demandé entre-temps
       Object.keys(imgs).forEach(function (k) { imgs[k].classList.toggle("on", k === state); });
+      Object.keys(scrollers).forEach(function (k) {
+        var o = scrollers[k], on = k === state;
+        [o.box, o.fade, o.hint].forEach(function (n) { n.classList.toggle("on", on); });
+      });
+      var so = scrollers[state];
+      if (so) {
+        var sc = data.states[state].scroll;
+        so.box.scrollTop = Math.round((sc.top || 0) * so.inner.offsetHeight);
+        so.fade.classList.remove("off");
+      }
       current = state;
       var page = data.states[state].page;
       root.querySelectorAll(".demo-nav").forEach(function (b) {
@@ -65,14 +155,21 @@
       if (focusFirst) { var f = layer.querySelector(".demo-spot"); if (f) f.focus({ preventScroll: true }); }
       // les écrans voisins se chargent en avance : le prochain clic est instantané
       data.states[state].spots.forEach(function (z) { if (z.go) load(z.go); });
+      if (!preloaded) { preloaded = true; idle(preloadAll); }
     };
-    if (im.complete && im.naturalWidth) go();
-    else { im.addEventListener("load", go, { once: true }); im.addEventListener("error", go, { once: true }); }
+    var o = scrollerOf(state);
+    if (o && !o.box.parentNode) {
+      layer.parentNode.insertBefore(o.box, layer);
+      stage.insertBefore(o.fade, layer.nextSibling);
+      stage.insertBefore(o.hint, o.fade.nextSibling);
+    }
+    load(state).then(function () { requestAnimationFrame(go); });
   }
 
   function buildSpots(state) {
-    layer.querySelectorAll(".demo-spot").forEach(function (n) { n.remove(); });
-    data.states[state].spots.forEach(function (z, i) {
+    stage.querySelectorAll(".demo-spot").forEach(function (n) { n.remove(); });
+    var st = data.states[state], so = scrollers[state];
+    st.spots.forEach(function (z, i) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "demo-spot";
@@ -84,7 +181,16 @@
       b.setAttribute("aria-controls", "demo-pop");
       var dot = document.createElement("span");
       // grande zone : le point dans son coin ; petit bouton : à côté, du côté où il y a de la place
-      dot.className = "demo-dot " + (z.r[3] >= 0.075 || z.r[2] >= 0.3 ? "in" : (z.r[0] + z.r[2] > 0.86 ? "left" : "right"));
+      var sw = z.r[2], sh = z.r[3], sx = z.r[0];
+      if (z.s && st.scroll) {                 // mesures dans la page qui défile → mesures dans la fenêtre
+        var r = st.scroll.r;
+        sw = z.r[2] * r[2]; sx = r[0] + z.r[0] * r[2];
+        sh = z.r[3] * r[2] * st.scroll.ratio * (1240 / 780);
+      }
+      var place = sh >= 0.075 || sw >= 0.3 ? "in" : (sx + sw > 0.86 ? "left" : "right");
+      // dans la page qui défile, le point se pose sur le coin : il ne cache rien (badges, liens…)
+      if (place === "in" && z.s) place = "in corner";
+      dot.className = "demo-dot " + place;
       dot.setAttribute("aria-hidden", "true");
       b.appendChild(dot);
       b.addEventListener("click", function (e) {
@@ -92,7 +198,7 @@
         if (openSpot === b) { closePop(); return; }
         openPop(b, z);
       });
-      layer.appendChild(b);
+      (z.s && so ? so.inner : layer).appendChild(b);
     });
   }
 
@@ -130,7 +236,19 @@
     var W = stage.clientWidth, H = stage.clientHeight;
     var pw = pop.offsetWidth, ph = pop.offsetHeight;
     pop.classList.remove("measure");
-    var x = z.r[0] * W, y = z.r[1] * H, w = z.r[2] * W, h = z.r[3] * H, gap = 12;
+    var sr = stage.getBoundingClientRect(), br = b.getBoundingClientRect();
+    var x = br.left - sr.left, y = br.top - sr.top, w = br.width, h = br.height, gap = 12;
+    if (b.parentNode !== layer) {             // zone en partie hors de la page visible : on la ramène
+      var box = b.parentNode.parentNode, vr = box.getBoundingClientRect();
+      if (br.top < vr.top || br.bottom > vr.bottom) {
+        box.scrollTop += br.top < vr.top ? br.top - vr.top - 16 : Math.min(br.top - vr.top - 16, br.bottom - vr.bottom + 16);
+        br = b.getBoundingClientRect();
+        y = br.top - sr.top;
+      }
+      var top0 = vr.top - sr.top, bot0 = vr.bottom - sr.top;
+      var y2 = Math.max(y, top0), y3 = Math.min(y + h, bot0);
+      y = y2; h = Math.max(0, y3 - y2);
+    }
     var left = Math.min(Math.max(8, x + w / 2 - pw / 2), W - pw - 8);
     var below = y + h + gap + ph <= H - 8;
     var top = below ? y + h + gap : Math.max(8, y - gap - ph);
