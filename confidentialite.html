@@ -22,6 +22,7 @@
 :root{--font:Inter,'Segoe UI',system-ui,sans-serif}
 @supports (font: -apple-system-body){:root{--font:-apple-system,BlinkMacSystemFont,Inter,sans-serif}}
 body{margin:0;background:#fff}
+h1,h2,h3,summary{text-wrap:balance}p,li{text-wrap:pretty}section[style*="text-align: center"] p,div[style*="text-align: center"] p{text-wrap:balance}
 a{color:#0066cc;text-decoration:none}a:hover{color:#004f9e;text-decoration:underline}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
 .legal h2{margin:48px 0 12px;font-size:24px;font-weight:700;letter-spacing:-0.01em}
@@ -49,24 +50,24 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 
 <section style="padding: 88px 24px 32px; max-width: 780px; margin: 0 auto">
 <h1 style="margin: 0; font-size: clamp(36px, 5vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em">Confidentialité</h1>
-<p style="margin: 14px 0 0; font-size: 15px; color: #6e6e73">Dernière mise à jour : 22 décembre 2026</p>
+<p style="margin: 14px 0 0; font-size: 15px; color: #6e6e73">Dernière mise à jour : 22 décembre 2026</p>
 </section>
 
 <section class="legal" style="max-width: 780px; margin: 0 auto; padding: 0 24px 96px">
 <div style="background: #f5f5f7; border-radius: 20px; padding: 28px 32px; margin-bottom: 8px">
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #1d1d1f"><b>En bref :</b> ce site n'utilise ni cookies ni mesure d'audience, et SauveClone n'envoie jamais vos fichiers ni vos informations à qui que ce soit.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #1d1d1f"><b>En bref :</b> ce site n'utilise ni cookies ni mesure d'audience, et SauveClone n'envoie jamais vos fichiers ni vos informations à qui que ce soit.</p>
 </div>
 <h2>Ce site</h2>
-<p>Ce site ne dépose aucun cookie, ne mesure pas l'audience, ne contient ni formulaire ni publicité, et ne charge rien depuis d'autres sites.</p>
-<p>Il est hébergé par GitHub Pages. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Ces données sont traitées par GitHub selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>. L'éditeur du site n'y a pas accès.</p>
-<p>Le bouton « Télécharger » récupère le logiciel directement sur GitHub, dans les mêmes conditions.</p>
+<p>Ce site ne dépose aucun cookie, ne mesure pas l'audience, ne contient ni formulaire ni publicité, et ne charge rien depuis d'autres sites.</p>
+<p>Il est hébergé par GitHub Pages. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Ces données sont traitées par GitHub selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>. L'éditeur du site n'y a pas accès.</p>
+<p>Le bouton « Télécharger » récupère le logiciel directement sur GitHub, dans les mêmes conditions.</p>
 <h2>Le logiciel SauveClone</h2>
-<p>SauveClone fonctionne entièrement sur votre PC. Vos fichiers, vos sauvegardes et vos informations ne sont jamais envoyés à l'éditeur ni sur internet.</p>
-<p>Sa seule connexion à internet sert à vérifier s'il existe une nouvelle version, auprès de GitHub. Aucune information personnelle n'est transmise à cette occasion, mais GitHub voit l'adresse IP du PC, comme pour toute visite.</p>
-<p>Les transferts entre le téléphone et le PC, et entre deux PC, restent sur votre réseau local et sont chiffrés. Rien n'est reçu sans votre accord.</p>
-<p>L'historique, les réglages et les journaux sont enregistrés uniquement sur votre PC, ou sur la clé USB si SauveClone est lancé depuis une clé.</p>
+<p>SauveClone fonctionne entièrement sur votre PC. Vos fichiers, vos sauvegardes et vos informations ne sont jamais envoyés à l'éditeur ni sur internet.</p>
+<p>Sa seule connexion à internet sert à vérifier s'il existe une nouvelle version, auprès de GitHub. Aucune information personnelle n'est transmise à cette occasion, mais GitHub voit l'adresse IP du PC, comme pour toute visite.</p>
+<p>Les transferts entre le téléphone et le PC, et entre deux PC, restent sur votre réseau local et sont chiffrés. Rien n'est reçu sans votre accord.</p>
+<p>L'historique, les réglages et les journaux sont enregistrés uniquement sur votre PC, ou sur la clé USB si SauveClone est lancé depuis une clé.</p>
 <h2>Si vous nous écrivez</h2>
-<p>Si vous nous contactez par e-mail, votre adresse et votre message servent seulement à vous répondre. Ils ne sont ni vendus, ni transmis, et sont supprimés quand ils ne sont plus utiles.</p>
+<p>Si vous nous contactez par e-mail, votre adresse et votre message servent seulement à vous répondre. Ils ne sont ni vendus, ni transmis, et sont supprimés quand ils ne sont plus utiles.</p>
 <h2>Vos droits</h2>
 <p>Vous pouvez demander l'accès, la correction ou la suppression des données vous concernant en écrivant à <a href="mailto:drayoxe@gmail.com">drayoxe@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
 </section>
@@ -77,7 +78,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 <a href="aide.html" style="color: #424245">Aide</a>
 <a href="mentions-legales.html" style="color: #424245">Mentions légales</a>
 <a href="confidentialite.html" style="color: #424245">Confidentialité</a>
-<a href="aide.html#contact" style="color: #424245">Contact</a>
+<a href="mailto:drayoxe@gmail.com" style="color: #424245">Contact</a>
 </div>
 </footer>
 </div>

@@ -22,6 +22,7 @@
 :root{--font:Inter,'Segoe UI',system-ui,sans-serif}
 @supports (font: -apple-system-body){:root{--font:-apple-system,BlinkMacSystemFont,Inter,sans-serif}}
 body{margin:0;background:#fff}
+h1,h2,h3,summary{text-wrap:balance}p,li{text-wrap:pretty}section[style*="text-align: center"] p,div[style*="text-align: center"] p{text-wrap:balance}
 a{color:#0066cc;text-decoration:none}a:hover{color:#004f9e;text-decoration:underline}
 .btn:hover{text-decoration:none;filter:brightness(1.08)}
 details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
@@ -51,49 +52,49 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 
 <section style="text-align: center; padding: 88px 24px 48px; max-width: 1080px; margin: 0 auto">
 <h1 style="margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.07; font-weight: 700; letter-spacing: -0.03em">Aide</h1>
-<p style="margin: 18px auto 0; max-width: 560px; font-size: 21px; line-height: 1.45; color: #6e6e73">Les questions qu'on nous pose le plus souvent.</p>
+<p style="margin: 18px auto 0; max-width: 560px; font-size: 21px; line-height: 1.45; color: #6e6e73">Les questions qu'on nous pose le plus souvent.</p>
 </section>
 
 <section style="max-width: 780px; margin: 0 auto; padding: 0 24px 96px; display: flex; flex-direction: column">
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0" open>
-<summary style="font-size: 19px; font-weight: 600">Faut-il installer SauveClone ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Non. C'est un seul fichier qui s'ouvre directement. Vous pouvez le garder sur une clé USB et l'utiliser sur plusieurs PC.</p>
+<summary style="font-size: 19px; font-weight: 600">Faut‑il installer SauveClone ?</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Non. C'est un seul fichier qui s'ouvre directement. Vous pouvez le garder sur une clé USB et l'utiliser sur plusieurs PC.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
 <summary style="font-size: 19px; font-weight: 600">Pourquoi Windows affiche « Windows a protégé votre ordinateur » ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Windows affiche ce message pour les logiciels qu'il ne connaît pas encore bien. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Téléchargez SauveClone uniquement depuis ce site.</p>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Windows affiche ce message pour les logiciels qu'il ne connaît pas encore bien. Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Téléchargez SauveClone uniquement depuis ce site.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
 <summary style="font-size: 19px; font-weight: 600">Pourquoi SauveClone demande les droits administrateur ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Pour copier les fichiers ouverts, lire les disques et les comptes des autres utilisateurs du PC. Il les demande à chaque lancement, ne s'installe pas et ne tourne jamais en arrière-plan.</p>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Pour copier les fichiers ouverts, lire les disques et les comptes des autres utilisateurs du PC. Il les demande à chaque lancement, ne s'installe pas et ne tourne jamais en arrière-plan.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
-<summary style="font-size: 19px; font-weight: 600">Peut-on sauvegarder les logiciels installés ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Un logiciel installé ne se copie pas : il dépend de Windows (Registre, services, licence). Réinstallez-le sur le nouveau PC, puis restaurez vos fichiers : il retrouve souvent ses réglages. Chaque sauvegarde contient la liste des logiciels installés pour ne rien oublier. Pour garder Windows et ses logiciels tels quels sur un nouveau disque, utilisez le clonage.</p>
+<summary style="font-size: 19px; font-weight: 600">Peut‑on sauvegarder les logiciels installés ?</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Un logiciel installé ne se copie pas : il dépend de Windows (Registre, services, licence). Réinstallez‑le sur le nouveau PC, puis restaurez vos fichiers : il retrouve souvent ses réglages. Chaque sauvegarde contient la liste des logiciels installés pour ne rien oublier. Pour garder Windows et ses logiciels tels quels sur un nouveau disque, utilisez le clonage.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
 <summary style="font-size: 19px; font-weight: 600">Mes fichiers passent-ils par internet ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Non. Les sauvegardes vont sur votre disque, et les transferts restent sur votre réseau local. SauveClone ne se connecte à internet que pour vérifier s'il existe une nouvelle version.</p>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Non. Les sauvegardes vont sur votre disque, et les transferts restent sur votre réseau local. SauveClone ne se connecte à internet que pour vérifier s'il existe une nouvelle version.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
-<summary style="font-size: 19px; font-weight: 600">La page de transfert ne s'ouvre pas sur le téléphone.</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Le téléphone et le PC doivent être sur le même Wi-Fi (pas le Wi-Fi invité, pas la 4G). Touchez « La page ne s'ouvre pas sur le téléphone ? » dans SauveClone : il vérifie si Windows bloque la connexion et propose de corriger.</p>
+<summary style="font-size: 19px; font-weight: 600">La page de transfert ne s'ouvre pas sur le téléphone.</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Le téléphone et le PC doivent être sur le même Wi-Fi (pas le Wi-Fi invité, pas la 4G). Touchez « La page ne s'ouvre pas sur le téléphone ? » dans SauveClone : il vérifie si Windows bloque la connexion et propose de corriger.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
-<summary style="font-size: 19px; font-weight: 600">Une sauvegarde a été interrompue.</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Relancez-la vers le même disque : les fichiers déjà copiés sont sautés, elle reprend là où elle s'était arrêtée.</p>
+<summary style="font-size: 19px; font-weight: 600">Une sauvegarde a été interrompue.</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Relancez‑la vers le même disque : les fichiers déjà copiés sont sautés, elle reprend là où elle s'était arrêtée.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
-<summary style="font-size: 19px; font-weight: 600">Un disque n'apparaît pas dans l'Explorateur.</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Ouvrez Récupération : le disque y est listé avec un diagnostic clair. N'acceptez jamais de l'« initialiser » ou de le « formater » : SauveClone lit ses fichiers sans rien y modifier.</p>
+<summary style="font-size: 19px; font-weight: 600">Un disque n'apparaît pas dans l'Explorateur.</summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Ouvrez Récupération : le disque y est listé avec un diagnostic clair. N'acceptez jamais de l'« initialiser » ou de le « formater » : SauveClone lit ses fichiers sans rien y modifier.</p>
 </details>
 <details style="border-bottom: 1px solid #e8e8ed; padding: 22px 0">
 <summary style="font-size: 19px; font-weight: 600">Comment mettre SauveClone à jour ?</summary>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Il vous propose lui-même chaque nouvelle version, ou cliquez sur « Rechercher une mise à jour » en bas à gauche. La mise à jour est vérifiée avant d'être installée.</p>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #424245">Il vous propose lui-même chaque nouvelle version, ou cliquez sur « Rechercher une mise à jour » en bas à gauche. La mise à jour est vérifiée avant d'être installée.</p>
 </details>
 <div id="contact" style="margin-top: 48px; background: #f5f5f7; border-radius: 20px; padding: 32px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
 <h2 style="margin: 0; font-size: 24px; font-weight: 700">Pas trouvé votre réponse ?</h2>
-<p style="margin: 0; font-size: 16px; color: #6e6e73">Écrivez-nous : <a href="mailto:drayoxe@gmail.com">drayoxe@gmail.com</a></p>
+<p style="margin: 0; font-size: 16px; color: #6e6e73">Écrivez‑nous : <a href="mailto:drayoxe@gmail.com">drayoxe@gmail.com</a></p>
 </div>
 </section>
 
@@ -103,7 +104,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 <a href="aide.html" style="color: #424245">Aide</a>
 <a href="mentions-legales.html" style="color: #424245">Mentions légales</a>
 <a href="confidentialite.html" style="color: #424245">Confidentialité</a>
-<a href="aide.html#contact" style="color: #424245">Contact</a>
+<a href="mailto:drayoxe@gmail.com" style="color: #424245">Contact</a>
 </div>
 </footer>
 </div>
