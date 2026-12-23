@@ -290,6 +290,11 @@
   });
   window.addEventListener("resize", closePop);
 
+  // échelle de la fenêtre (1 = taille réelle du logiciel) : les contours suivent l'arrondi des cartes
+  var scaleK = function () { stage.style.setProperty("--k", (stage.clientWidth / 1240).toFixed(4)); };
+  scaleK();
+  if (window.ResizeObserver) new ResizeObserver(scaleK).observe(stage); else window.addEventListener("resize", scaleK);
+
   show(data.order[0], false);
   root.dataset.ready = "1";
 })();
