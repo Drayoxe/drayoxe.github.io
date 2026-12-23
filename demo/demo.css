@@ -109,3 +109,7 @@
 .demo-pop.inline{position:relative;width:auto;margin:2px 2px 4px;transform:translateY(-8px);transform-origin:50% 0}
 .demo-pop.inline.on{transform:none}
 @media (prefers-reduced-motion:reduce){.demo-popwrap{transition:none}}
+/* téléphone : la bulle sous la fenêtre, nette, avec son ombre entière (pas de rectangle gris autour) */
+.demo-popwrap.on>div{overflow:visible}
+.demo-pop.inline{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 12px 30px -14px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.07)}
