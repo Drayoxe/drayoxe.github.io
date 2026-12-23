@@ -160,8 +160,7 @@
     var o = scrollerOf(state);
     if (o && !o.box.parentNode) {
       layer.parentNode.insertBefore(o.box, layer);
-      stage.insertBefore(o.fade, layer.nextSibling);
-      stage.insertBefore(o.hint, o.fade.nextSibling);
+      stage.insertBefore(o.hint, layer.nextSibling);
     }
     load(state).then(function () { requestAnimationFrame(go); });
   }
@@ -191,6 +190,7 @@
       // le point se pose sur le coin de la zone : il ne cache rien (badges, liens…)
       if (place === "in") place = "in corner";
       dot.className = "demo-dot " + place;
+      if (z.rr) b.style.borderRadius = "calc(" + z.rr + "px * var(--k, 1))";
       dot.setAttribute("aria-hidden", "true");
       b.appendChild(dot);
       b.addEventListener("click", function (e) {
