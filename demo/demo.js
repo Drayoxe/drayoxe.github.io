@@ -249,13 +249,25 @@
       var y2 = Math.max(y, top0), y3 = Math.min(y + h, bot0);
       y = y2; h = Math.max(0, y3 - y2);
     }
-    var left = Math.min(Math.max(8, x + w / 2 - pw / 2), W - pw - 8);
-    var below = y + h + gap + ph <= H - 8;
-    var top = below ? y + h + gap : Math.max(8, y - gap - ph);
-    if (!below && y - gap - ph < 8) top = Math.max(8, Math.min(H - ph - 8, y + h / 2 - ph / 2));
+    var left, top, below, ax;
+    var corner = b.querySelector(".demo-dot.corner");
+    if (!corner && (y + h + gap + ph <= H - 8 || y - gap - ph >= 8)) {
+      // sous la zone s'il y a la place, sinon au-dessus
+      below = y + h + gap + ph <= H - 8;
+      ax = x + w / 2;
+      top = below ? y + h + gap : y - gap - ph;
+    } else {
+      // zone avec le point sur son coin : l'explication s'accroche au point « + », jamais au milieu
+      var dr = b.querySelector(".demo-dot").getBoundingClientRect();
+      var dx = dr.left - sr.left + dr.width / 2, dy = dr.top - sr.top, db = dy + dr.height;
+      below = db + gap + ph <= H - 8 || dy - gap - ph < 8;
+      ax = dx;
+      top = below ? Math.min(db + gap, H - ph - 8) : dy - gap - ph;
+    }
+    left = Math.min(Math.max(8, ax - pw / 2), W - pw - 8);
     pop.style.left = left + "px";
-    pop.style.top = top + "px";
-    pop.style.setProperty("--ox", Math.min(Math.max(16, x + w / 2 - left), pw - 16) + "px");
+    pop.style.top = Math.max(8, top) + "px";
+    pop.style.setProperty("--ox", Math.min(Math.max(16, ax - left), pw - 16) + "px");
     pop.classList.toggle("up", !below);
     pop.style.visibility = "";
     void pop.offsetWidth;
