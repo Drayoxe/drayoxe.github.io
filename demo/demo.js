@@ -188,8 +188,8 @@
         sh = z.r[3] * r[2] * st.scroll.ratio * (1240 / 780);
       }
       var place = sh >= 0.075 || sw >= 0.3 ? "in" : (sx + sw > 0.86 ? "left" : "right");
-      // dans la page qui défile, le point se pose sur le coin : il ne cache rien (badges, liens…)
-      if (place === "in" && z.s) place = "in corner";
+      // le point se pose sur le coin de la zone : il ne cache rien (badges, liens…)
+      if (place === "in") place = "in corner";
       dot.className = "demo-dot " + place;
       dot.setAttribute("aria-hidden", "true");
       b.appendChild(dot);
