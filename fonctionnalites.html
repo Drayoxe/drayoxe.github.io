@@ -29,6 +29,7 @@ a{color:#0066cc;text-decoration:none}a:hover{color:#004f9e;text-decoration:under
 .pts li{font-size:16px;line-height:1.5;color:#424245;padding-left:22px;position:relative}
 .pts li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:#0071e3}
 @media (max-width: 760px){.navlinks{display:none !important}}
+@media (max-width: 400px){.flinks{column-gap:18px !important}}
 /* grand écran : les onglets tiennent sur une seule ligne, « Et aussi » à droite */
 @media (min-width: 761px) and (max-width: 1239px){.featchips{max-width:600px;margin-left:auto !important;margin-right:auto !important}}
 @media (min-width: 1240px){.featchips{flex-wrap:nowrap !important;margin-left:-80px !important;margin-right:-80px !important}}
@@ -203,10 +204,12 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 <footer style="background: #f5f5f7; border-top: 1px solid #e8e8ed">
 <div style="max-width: 1080px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 12px; color: #6e6e73">
 <span style="flex: 1; min-width: 200px">© 2026 SauveClone. Tous droits réservés.</span>
+<nav class="flinks" aria-label="Liens du pied de page" style="display: flex; flex-wrap: wrap; gap: 12px 24px">
 <a href="aide.html" style="color: #424245">Aide</a>
 <a href="mentions-legales.html" style="color: #424245">Mentions légales</a>
 <a href="confidentialite.html" style="color: #424245">Confidentialité</a>
 <a href="mailto:drayoxe@gmail.com" style="color: #424245">Contact</a>
+</nav>
 </div>
 </footer>
 </div>
