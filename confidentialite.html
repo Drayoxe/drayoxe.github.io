@@ -10,7 +10,7 @@
 <meta property="og:description" content="Confidentialité : ce que SauveClone et ce site font de vos données.">
 <meta property="og:type" content="website">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="logo-32.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -62,6 +62,7 @@ html{scroll-behavior:smooth}[id]{scroll-margin-top:64px}
 <p>Ce site ne dépose aucun cookie, ne mesure pas l'audience, ne contient ni formulaire ni publicité, et ne charge rien depuis d'autres sites.</p>
 <p>Il est hébergé par GitHub Pages. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité. Ces données sont traitées par GitHub selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité</a>. L'éditeur du site n'y a pas accès.</p>
 <p>Le bouton « Télécharger » récupère le logiciel directement sur GitHub, dans les mêmes conditions.</p>
+<p>Pour afficher le numéro de la dernière version, la page d'accueil le demande à GitHub une fois par visite, sans cookie ni information personnelle : GitHub voit seulement l'adresse IP, comme pour le téléchargement.</p>
 <h2>Le logiciel SauveClone</h2>
 <p>SauveClone fonctionne entièrement sur votre PC. Vos fichiers, vos sauvegardes et vos informations ne sont jamais envoyés à l'éditeur ni sur internet.</p>
 <p>Sa seule connexion à internet sert à vérifier s'il existe une nouvelle version, auprès de GitHub. Aucune information personnelle n'est transmise à cette occasion, mais GitHub voit l'adresse IP du PC, comme pour toute visite.</p>

@@ -17,7 +17,7 @@
   var chips = root.querySelectorAll(".demo-chip");
   var imgs = {}, scrollers = {};
   root.querySelectorAll(".demo-shot").forEach(function (im) { imgs[im.dataset.state] = im; });
-  var current = null, openSpot = null, pending = null;
+  var current = null, openSpot = null, pending = null, syncVer = function () {};
   var firstOf = {};
   data.order.forEach(function (s) { var p = data.states[s].page; if (!firstOf[p]) firstOf[p] = s; });
 
@@ -135,6 +135,7 @@
         so.fade.classList.remove("off");
       }
       current = state;
+      syncVer();
       var page = data.states[state].page;
       root.querySelectorAll(".demo-nav").forEach(function (b) {
         var on = b.dataset.page === page;
@@ -294,6 +295,46 @@
   var scaleK = function () { stage.style.setProperty("--k", (stage.clientWidth / 1240).toFixed(4)); };
   scaleK();
   if (window.ResizeObserver) new ResizeObserver(scaleK).observe(stage); else window.addEventListener("resize", scaleK);
+
+  // numéro de version en bas à gauche : celui de la dernière version publiée sur GitHub, dès qu'on arrive
+  (function () {
+    var v = data.ver;
+    if (!v || !window.fetch) return;
+    var KEY = "sauveclone-version", OK = /^\d{1,3}(\.\d{1,4}){1,3}$/;
+    var box = document.createElement("div");
+    box.className = "demo-ver";
+    box.setAttribute("aria-hidden", "true");
+    box.style.left = pct(v.r[0]); box.style.top = pct(v.r[1]);
+    box.style.width = pct(v.r[2]); box.style.height = pct(v.r[3]);
+    box.style.background = v.bg; box.style.color = v.color;
+    box.style.paddingLeft = "calc(" + v.pad + "px * var(--k, 1))";
+    box.style.fontSize = "calc(" + v.px + "px * var(--k, 1))";
+    var apply = function (num) {
+      if (!OK.test(num) || num === v.text) return;
+      box.textContent = "Version " + num;
+      if (!box.parentNode) stage.insertBefore(box, layer);
+      sync();
+    };
+    var sync = function () {
+      var st = current && data.states[current];
+      box.classList.toggle("hide", !!(st && st.sheet));
+    };
+    syncVer = sync;
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (c && Date.now() - c.t < 3600e3 && OK.test(c.v)) { apply(c.v); return; }
+    } catch (e) { /* stockage indisponible : on demande à GitHub */ }
+    fetch("https://api.github.com/repos/Drayoxe/SauveClone-versions/releases/latest",
+          { headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var num = j && typeof j.tag_name === "string" ? j.tag_name.replace(/^v/i, "").trim() : "";
+        if (!OK.test(num)) return;
+        try { sessionStorage.setItem(KEY, JSON.stringify({ v: num, t: Date.now() })); } catch (e) { /* rien */ }
+        apply(num);
+      })
+      .catch(function () { /* hors ligne ou GitHub indisponible : le numéro de la capture reste affiché */ });
+  })();
 
   show(data.order[0], false);
   root.dataset.ready = "1";

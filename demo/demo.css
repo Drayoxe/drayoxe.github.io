@@ -117,3 +117,8 @@
 .demo-spot{border-radius:calc(16px * var(--k,1))}
 .demo-spot:hover,.demo-spot.open{box-shadow:inset 0 0 0 2px rgba(0,113,227,.4)}
 @media (max-width:760px){.demo-spot:hover,.demo-spot.open{box-shadow:inset 0 0 0 1.5px rgba(0,113,227,.45)}}
+/* numéro de version réécrit par-dessus la capture (dernière version publiée) */
+.demo-ver{position:absolute;display:flex;align-items:center;box-sizing:border-box;white-space:nowrap;overflow:hidden;
+  font-family:var(--font, Inter, system-ui, sans-serif);font-weight:400;letter-spacing:0;pointer-events:none;
+  transition:opacity .6s cubic-bezier(.25,.1,.25,1)}
+.demo-ver.hide{opacity:0}
