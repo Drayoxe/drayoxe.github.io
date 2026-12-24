@@ -190,6 +190,7 @@
       var place = sh >= 0.075 || sw >= 0.3 ? "in" : (sx + sw > 0.86 ? "left" : "right");
       // le point se pose sur le coin de la zone : il ne cache rien (badges, liens…)
       if (place === "in") place = "in corner";
+      if (z.dot === "left" || z.dot === "right") place = z.dot;
       dot.className = "demo-dot " + place;
       if (z.rr) b.style.borderRadius = "calc(" + z.rr + "px * var(--k, 1))";
       dot.setAttribute("aria-hidden", "true");
